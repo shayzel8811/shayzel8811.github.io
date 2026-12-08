@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שי זלמנוביץ – המסע</title>
+<meta name="claude:search" content="A scrolling career story in Hebrew: each full-screen scroll shows one role from an entrepreneur's CV, from first sales job to founding ventures. Dark plum background with rose accents, big year ranges, key figures and a side timeline. Also known as an interactive resume, scrollytelling CV or career presentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, personal, a founder telling his story chapter by chapter
+   IDEA: a stage keynote — one role per screen, lights up as you arrive
+   PICTURE: huge thin year ranges and figures as the hero of every chapter, plus a live timeline rail
+   COLOUR and TYPE: plum-black night ground, white, rose accent, dusk support; Heebo 200 huge + Heebo 400
+   LAYOUT: full-screen snap chapters, text on the right, big figure on the left, rail at the edge */
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24142b;--ink:#fff;--mute:#b9a9c9;--rose:#ff8fa3;--dusk:#8f7aa8;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.ch{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;display:grid;align-items:center;padding:clamp(28px,5vw,72px) max(7vw,20px);padding-inline-start:max(7vw,64px);overflow:hidden;isolation:isolate}
+.ch:nth-child(even){background:var(--bg2)}
+.glow{position:absolute;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,143,163,.16),transparent 60%);inset-inline-end:-30vmax;top:-25vmax;pointer-events:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto;width:100%}
+.big{font-weight:200;font-size:clamp(64px,13vw,190px);line-height:.9;letter-spacing:-.03em;color:var(--ink);direction:ltr;text-align:left}
+.big small{display:block;font-size:clamp(15px,1.5vw,19px);font-weight:400;letter-spacing:0;color:var(--mute);margin-top:18px;line-height:1.4;direction:rtl;text-align:left}
+.tag{color:var(--rose);font-weight:600;font-size:15px;margin-bottom:14px}
+.ch h2{font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+.role{font-size:clamp(18px,1.9vw,22px);color:var(--mute);margin-top:10px;font-weight:300}
+.story{margin-top:22px;max-width:34em;font-size:clamp(16px,1.6vw,18px)}
+.pts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;max-width:36em}
+.pts li{padding-inline-start:22px;position:relative;color:#eee3f2}
+.pts li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:9px;height:9px;border-radius:50%;border:2px solid var(--rose)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.on .rv{opacity:1;transform:none}.on .rv.d1{transition-delay:.12s}.on .rv.d2{transition-delay:.24s}.on .rv.d3{transition-delay:.36s}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.big{text-align:right;direction:rtl}.big small{text-align:right}.ch{padding-inline-start:48px}}
+</style>
+
+<style>
+.rail{position:fixed;inset-inline-start:max(2vw,14px);top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:6px}
+.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mute);font-size:13px;min-height:28px}
+.rail i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--dusk);flex:none;transition:all .3s}
+.rail span{opacity:0;transition:opacity .3s;white-space:nowrap;background:var(--bg);padding:2px 8px;border-radius:6px}
+.rail:hover span,.rail a.cur span{opacity:1}
+.rail a.cur i{background:var(--rose);border-color:var(--rose);transform:scale(1.3)}
+.rail a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
+@media(max-width:760px){.rail span{display:none}.rail{gap:2px}}
+</style>
+<nav class="rail" id="rail" aria-label="פרקים"></nav>
+
+<main id="deck">
+
+<section class="ch" id="intro" data-n="פתיחה">
+  <div class="glow"></div>
+  <div style="max-width:1240px;margin:0 auto;width:100%">
+    <p class="tag rv">חיפה, ישראל · 15+ שנות ניסיון</p>
+    <h1 class="rv d1" style="font-weight:200;font-size:clamp(56px,11vw,150px);line-height:.95;letter-spacing:-.02em">שי<br><b style="font-weight:800">זלמנוביץ</b></h1>
+    <p class="role rv d2" style="margin-top:22px">יזם · פיתוח עסקי · הובלת מכירות · טכנולוגיה וצמיחה</p>
+    <p class="story rv d3">15 שנה של בניית עסקים, ניהול פעילות בינלאומית, הגדלת הכנסות ויצירת שותפויות אסטרטגיות – בטכנולוגיה, סייבר, Web3 וקריפטו, שיווק דיגיטלי, נדל״ן ואירוח. גללו, וכל מסך יספר פרק אחר.</p>
+    <p class="rv d3" style="margin-top:48px;color:var(--rose);font-size:15px">גללו למטה ↓</p>
+  </div>
+</section>
+
+<section class="ch" data-n="Desner">
+  <div class="glow"></div>
+  <div class="grid">
+    <div>
+      <p class="tag rv">פרק 1 · נקודת הפתיחה</p>
+      <h2 class="rv d1">Desner</h2>
+      <p class="role rv d1">נציג מכירות ← מנהל מחלקה</p>
+      <p class="story rv d2">כאן הכול התחיל: על הקו מול לקוחות. תוך זמן קצר עברתי מנציג מכירות לניהול מחלקה שלמה.</p>
+      <ul class="pts rv d3"><li>התקדמות מנציג מכירות לניהול מחלקה</li><li>ניהול פעילות המכירות וקשרי הלקוחות</li></ul>
+    </div>
+    <div class="big rv d2">2012–13<small>מהטלפון ועד ניהול צוות</small></div>
+  </div>
+</section>
+
+<section class="ch" data-n="Maple">
+  <div class="glow"></div>
+  <div class="grid">
+    <div>
+      <p class="tag rv">פרק 2 · אומנות המכירה</p>
+      <h2 class="rv d1">Maple</h2>
+      <p class="role rv d1">מכירות ופיתוח עסקי</p>
+      <p class="story rv d2">פיתחתי מנגנון מכירות יוצאות מאפס, והתמחיתי במשימה הכי קשה במכירות: להפוך ליד קר ללקוח.</p>
+      <ul class="pts rv d3"><li>הקמה ופיתוח של פעילות Outbound</li><li>התמחות בהמרת לידים קרים ובתהליכי מכירה</li><li>עבודה עם צוותי מכירות מוכווני ביצועים</li></ul>
+    </div>
+    <div class="big rv d2">2013–16<small>ליד קר → לקוח</small></div>
+  </div>
+</section>
+
+<section class="ch" data-n="Clickiri">
+  <div class="glow"></div>
+  <div class="grid">
+    <div>
+      <p class="tag rv">פרק 3 · שותף ומנכ״ל</p>
+      <h2 class="rv d1">Clickiri</h2>
+      <p class="role rv d1">שותף ומנהל כללי · 2015–2018</p>
+      <p class="story rv d2">המעבר מאיש מכירות לבעל עסק. בנינו פעילות שיווק ביצועים ושותפים, וצוותי מכירות ושיווק בינלאומיים.</p>
+      <ul class="pts rv d3"><li>עבודה עם יותר מ־170 מותגים</li><li>פיתוח פעילות שיווק ביצועים ו־Affiliate</li><li>בניית צוותי מכירות ושיווק בינלאומיים</li><li>התמחות ביצירת לידים ורכישת לקוחות</li></ul>
+    </div>
+    <div class="big rv d2"><span data-c="100">100</span>B+<small>חשיפות פרסומיות בקמפיינים שניהלנו · <b style="color:var(--rose)">170+</b> מותגים</small></div>
+  </div>
+</section>
+
+<section class="ch" data-n="סייבר וקריפטו">
+  <div class="glow"></div>
+  <div class="grid">
+    <div>
+      <p class="tag rv">פרק 4 · מייסד ומנכ״ל</p>
+      <h2 class="rv d1">סייבר, קריפטו ובלוקצ׳יין</h2>
+      <p class="role rv d1">מייסד ומנכ״ל</p>
+      <p class="story rv d2">בניתי וניהלתי פעילות בינלאומית בלב עולם הנכסים הדיגיטליים – כולל ניהול משבר ברגעים שבהם כל החלטה נחשבת.</p>
+      <ul class="pts rv d3"><li>ניהול פעילות בינלאומית של כ־100 עובדים</li><li>עבודה עם חברות קריפטו ובלוקצ׳יין, בהן Singularitteam</li><li>ניהול המשבר סביב פריצת האבטחה שבה הייתה מעורבת Bancor</li><li>שותפויות בינלאומיות ומודלים עסקיים מבוססי ביצועים</li><li>עבודה בסייבר ובשחזור נכסים דיגיטליים</li></ul>
+    </div>
+    <div class="big rv d2">~<span data-c="100">100</span><small>עובדים בפעילות בינלאומית</small></div>
+  </div>
+</section>
+
+<section class="ch" data-n="Lions Gate">
+  <div class="glow"></div>
+  <div class="grid">
+    <div>
+      <p class="tag rv">פרק 5 · כשהמדינה עצרה</p>
+      <h2 class="rv d1">Lions Gate</h2>
+      <p class="role rv d1">אוקטובר 2023 – תחילת 2024</p>
+      <p class="story rv d2">התקשרות מקצועית קצרה בחודשים הראשונים שאחרי 7 באוקטובר 2023.</p>
+    </div>
+    <div class="big rv d2">10.23<small>החודשים הראשונים אחרי 7 באוקטובר</small></div>
+  </div>
+</section>
+
+<section class="ch" data-n="נדל״ן ומיזמים">
+  <div class="glow"></div>
+  <div class="grid">
+    <div>
+      <p class="tag rv">פרק 6 · לבנות דברים מוחשיים</p>
+      <h2 class="rv d1">נדל״ן ופיתוח מיזמים</h2>
+      <p class="role rv d1">פיתוח עסקי · 2024–2026</p>
+      <p class="story rv d2">פיתוח עסקי, אסטרטגיה מסחרית, שותפויות והזדמנויות השקעה.</p>
+      <ul class="pts rv d3"><li>אסטרטגיה מסחרית ופיתוח עסקי</li><li>יצירת שותפויות</li><li>איתור ופיתוח הזדמנויות השקעה</li></ul>
+    </div>
+    <div class="big rv d2">2024–26<small>אסטרטגיה · שותפויות · השקעות</small></div>
+  </div>
+</section>
+
+<section class="ch" data-n="ADHD">
+  <div class="glow"></div>
+  <div class="grid">
+    <div>
+      <p class="tag rv">פרק 7 · היום</p>
+      <h2 class="rv d1">ADHD</h2>
+      <p class="role rv d1">יזם ופיתוח עסקי</p>
+      <p class="story rv d2">היום אני מחבר בין כל מה שלמדתי – מכירות, צמיחה וניהול – לעולמות של אירוח, בידור ויצירת מיזמים חדשים.</p>
+      <ul class="pts rv d3"><li>אירוח ובידור</li><li>פיתוח עסקי</li><li>יצירת מיזמים</li></ul>
+    </div>
+    <div class="big rv d2">עכשיו<small>אירוח · בידור · מיזמים</small></div>
+  </div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 16px;border-radius:999px;font-size:15px}
+.chips span:nth-child(3n+1){border-color:rgba(255,143,163,.45)}
+</style>
+<section class="ch" data-n="מה אני מביא">
+  <div class="glow"></div>
+  <div style="max-width:1240px;margin:0 auto;width:100%">
+    <p class="tag rv">אז מי אני?</p>
+    <h2 class="rv d1" style="max-width:16em">יזם שבונה עסקים מהקרקע ומתרגם הזדמנויות להכנסות.</h2>
+    <p class="story rv d2">מנהל יזמי ומעשי: בונה פעילות עסקית מאפס, מפתח אסטרטגיה מסחרית, יוצר שותפויות אסטרטגיות, מנהל צוותים בינלאומיים והופך הזדמנויות עסקיות להכנסות שניתנות להרחבה.</p>
+    <div class="chips rv d3" id="chips"></div>
+    <p class="rv d3" style="margin-top:44px;color:var(--mute)">שי זלמנוביץ · חיפה</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const chips=["פיתוח עסקי אסטרטגי","מכירות Enterprise ו־B2B","הובלת מכירות","צמיחת הכנסות","אסטרטגיית Go-To-Market","סייבר ונכסים דיגיטליים","בלוקצ׳יין ו־Web3","SaaS וטכנולוגיה","שותפויות אסטרטגיות","פעילות בינלאומית","שיווק ביצועים ו־Affiliate","גיוס הון ומשא ומתן מסחרי"];
+document.getElementById('chips').innerHTML=chips.map(c=>`<span>${c}</span>`).join('');
+const secs=[...document.querySelectorAll('.ch')];
+const rail=document.getElementById('rail');
+rail.innerHTML=secs.map((s,i)=>`<a href="#" data-i="${i}" aria-label="${s.dataset.n}"><i></i><span>${s.dataset.n}</span></a>`).join('');
+const links=[...rail.querySelectorAll('a')];
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();secs[+a.dataset.i].scrollIntoView({behavior:'smooth'})}));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const count=el=>{if(el.dataset.done)return;el.dataset.done=1;const t=+el.dataset.c;if(reduce){el.textContent=t;return}const st=performance.now();const f=n=>{const p=Math.min(1,(n-st)/1200);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+let cur=0;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');cur=secs.indexOf(e.target);links.forEach((l,i)=>l.classList.toggle('cur',i===cur));e.target.querySelectorAll('[data-c]').forEach(count)}})},{threshold:.45});
+secs.forEach(s=>io.observe(s));
+addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowDown'||k==='PageDown'||k===' ')n=cur+1;if(k==='ArrowUp'||k==='PageUp')n=cur-1;if(n!==null&&secs[n]){e.preventDefault();secs[n].scrollIntoView({behavior:'smooth'})}});
+setTimeout(()=>secs[0].classList.add('on'),60);
+}
+</script>
+</body>
+</html>
