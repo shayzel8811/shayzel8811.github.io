@@ -1,0 +1,441 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ADHD Agency</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one long dark page. A particle field in the hero scatters when idle and snaps into a grid on "focus". Sections stack as full-width bands with wide gutters. */
+:root {
+  --bg: #0e0b1c;
+  --bg-2: #171231;
+  --line: #2b2552;
+  --fg: #f4f1ff;
+  --mute: #a69fcb;
+  --hot: #ff5b3a;
+  --cool: #7df3dc;
+  --glow: #8b6bff;
+  --display: 'Unbounded', 'Arial Black', sans-serif;
+  --body: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cool); }
+:focus-visible { outline: 2px solid var(--cool); outline-offset: 3px; }
+
+/* progress + nav */
+.bar { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--hot), var(--glow), var(--cool)); transform-origin: left; transform: scaleX(0); z-index: 50; }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; background: linear-gradient(var(--bg) 60%, transparent); }
+.logo { font-family: var(--display); font-weight: 900; font-size: 22px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.logo i { width: 10px; height: 10px; border-radius: 50%; background: var(--hot); animation: blink 1.1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.15; } }
+nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+nav ul a { text-decoration: none; color: var(--mute); transition: color .2s; }
+nav ul a:hover { color: var(--fg); }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--body); font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px; border: 0; cursor: pointer; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.btn.hot { background: var(--hot); color: #190b07; }
+.btn.hot:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px var(--hot); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--cool); color: var(--cool); }
+@media (max-width: 760px) { nav ul { display: none; } }
+
+/* hero */
+.hero { position: relative; padding-block: 56px 72px; }
+#field { position: absolute; inset: -60px -50vw 0; width: calc(100% + 100vw); height: calc(100% + 60px); z-index: 0; pointer-events: none; }
+.hero-in { position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(38px, 7.2vw, 96px); font-weight: 900; max-width: 14ch; }
+.hero h1 .word { display: inline-block; color: var(--hot); min-width: 4ch; font-family: var(--mono); font-weight: 600; letter-spacing: -0.04em; }
+.hero p.lead { max-width: 54ch; margin-top: 28px; font-size: 19px; color: var(--mute); }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.tabs { position: absolute; right: 0; top: 24px; width: min(320px, 38%); display: grid; gap: 10px; z-index: 1; }
+.tab { font-family: var(--mono); font-size: 12px; color: var(--mute); background: rgba(23,18,49,.85); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; gap: 12px; backdrop-filter: blur(6px); animation: hop 7s ease-in-out infinite; }
+.tab:nth-child(2) { animation-delay: -2.2s; } .tab:nth-child(3) { animation-delay: -4.4s; } .tab:nth-child(4) { animation-delay: -5.6s; }
+.tab b { color: var(--fg); font-weight: 600; }
+.tab.on { border-color: var(--hot); }
+@keyframes hop { 0%,100% { transform: translate(0,0) rotate(0); } 30% { transform: translate(-14px,6px) rotate(-1.5deg); } 60% { transform: translate(8px,-6px) rotate(1deg); } }
+@media (max-width: 980px) { .tabs { display: none; } }
+.focus-note { margin-top: 18px; font-family: var(--mono); font-size: 12.5px; color: var(--mute); }
+
+/* marquee */
+.marquee { border-block: 1px solid var(--line); overflow: hidden; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-block: 18px; background: var(--bg-2); }
+.track { display: flex; gap: 48px; width: max-content; animation: slide 32s linear infinite; font-family: var(--display); font-weight: 700; font-size: clamp(20px, 3vw, 34px); white-space: nowrap; }
+.track span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--mute); }
+.track em { color: var(--hot); font-style: normal; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.marquee:hover .track { animation-play-state: paused; }
+
+/* generic section */
+section { padding-block: 96px 0; }
+section h2 { font-size: clamp(30px, 4.6vw, 58px); max-width: 18ch; margin-top: 14px; }
+section .sub { max-width: 58ch; color: var(--mute); margin-top: 18px; }
+.rv.in { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; border-top: 1px solid var(--line); }
+.stat { padding: 28px 20px 8px 0; border-right: 1px solid var(--line); padding-left: 20px; }
+.stat:first-child { padding-left: 0; } .stat:last-child { border-right: 0; }
+.stat b { font-family: var(--display); font-size: clamp(36px, 5vw, 64px); font-weight: 900; display: block; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 10px; color: var(--mute); font-size: 14px; }
+@media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(3) { padding-left: 0; } .stat { border-bottom: 1px solid var(--line); } }
+
+/* services accordion */
+.svc { margin-top: 48px; border-top: 1px solid var(--line); }
+.row { border-bottom: 1px solid var(--line); }
+.row > button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 16px; padding: 26px 0; }
+.row .n { font-family: var(--mono); color: var(--mute); font-size: 14px; }
+.row .t { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 3vw, 34px); transition: color .25s, transform .25s; }
+.row .tag { font-family: var(--mono); font-size: 11.5px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); }
+.row .tag.p2 { border-color: var(--glow); color: #c3b3ff; }
+.row > button:hover .t { color: var(--hot); transform: translateX(8px); }
+.row.open .t { color: var(--hot); }
+.body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+.row.open .body { grid-template-rows: 1fr; }
+.body > div { overflow: hidden; }
+.body .in { display: grid; grid-template-columns: 64px 1.2fr 1fr; gap: 16px; padding: 0 0 32px; }
+.body p { color: var(--mute); max-width: 52ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.chips i { font-style: normal; font-family: var(--mono); font-size: 12.5px; padding: 6px 12px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--line); }
+@media (max-width: 760px) { .row > button { grid-template-columns: 36px 1fr; } .row .tag { display: none; } .body .in { grid-template-columns: 36px 1fr; } .body .chips { grid-column: 2; } }
+
+/* process */
+.steps { position: relative; margin-top: 56px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 17px; height: 2px; background: var(--line); }
+.steps::after { content: ""; position: absolute; left: 0; top: 17px; height: 2px; width: var(--p, 0%); background: linear-gradient(90deg, var(--hot), var(--cool)); transition: width .3s linear; }
+.step { position: relative; padding-top: 52px; }
+.step::before { content: ""; position: absolute; top: 8px; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); transition: border-color .3s, background .3s, box-shadow .3s; }
+.step.hit::before { border-color: var(--cool); background: var(--cool); box-shadow: 0 0 0 6px rgba(125,243,220,.15); }
+.step h3 { font-size: 18px; letter-spacing: -0.01em; }
+.step p { margin-top: 10px; font-size: 14.5px; color: var(--mute); }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; gap: 0; } .steps::before, .steps::after { left: 9px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; } .steps::after { height: var(--p, 0%); width: 2px; bottom: auto; } .step { padding: 0 0 28px 44px; } .step::before { top: 2px; } }
+
+/* products */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; perspective: 900px; }
+.card { position: relative; padding: 28px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); transition: transform .25s ease, border-color .25s; transform-style: preserve-3d; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(139,107,255,.28), transparent 70%); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.card:hover { border-color: var(--glow); } .card:hover::after { opacity: 1; }
+.card svg { width: 44px; height: 44px; stroke: var(--cool); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-size: 20px; margin-top: 22px; letter-spacing: -0.01em; }
+.card p { margin-top: 10px; font-size: 15px; color: var(--mute); }
+.fine { margin-top: 28px; font-size: 14px; color: var(--mute); max-width: 70ch; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } } @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+/* signal board */
+.board { margin-top: 48px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg-2); padding: 28px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+.board h3 { font-size: 16px; font-family: var(--mono); font-weight: 600; letter-spacing: 0; color: var(--mute); }
+.chart { margin-top: 18px; display: flex; align-items: flex-end; gap: 6px; height: 190px; }
+.chart i { flex: 1; background: linear-gradient(var(--cool), var(--glow)); border-radius: 5px 5px 0 0; min-height: 6px; transition: height .8s cubic-bezier(.2,.7,.2,1); }
+.chart i.hot { background: linear-gradient(var(--hot), #ff9a5c); }
+.feed { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-family: var(--mono); font-size: 13px; }
+.feed li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); animation: rise .5s both; }
+.feed li span:last-child { color: var(--cool); }
+.badge { display: inline-block; margin-top: 18px; font-family: var(--mono); font-size: 12px; color: var(--mute); }
+@media (max-width: 860px) { .board { grid-template-columns: 1fr; } }
+
+/* cta + footer */
+.cta-band { margin-top: 110px; padding: clamp(36px, 6vw, 72px); border-radius: 28px; background: linear-gradient(135deg, #2a1c6b, #15102f 60%); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.cta-band::before { content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -160px; background: radial-gradient(circle, var(--hot), transparent 65%); opacity: .45; animation: drift 9s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(-60px, 50px) scale(1.15); } }
+.cta-band h2 { position: relative; max-width: 16ch; }
+.cta-band p { position: relative; margin-top: 18px; color: var(--mute); max-width: 50ch; }
+.copy { position: relative; margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.copy code { font-family: var(--mono); font-size: 15px; padding: 13px 18px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--line); user-select: all; }
+footer { padding-block: 48px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--mute); font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<div class="bar" id="bar"></div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top" aria-label="ADHD home"><i></i>ADHD</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#signal">Reporting</a></li>
+    </ul>
+    <a class="btn hot" href="#contact">Start a project</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="tabs" aria-hidden="true">
+      <div class="tab"><span>tab 1</span><b>new-offer-v7.fig</b></div>
+      <div class="tab on"><span>tab 2</span><b>creator-shortlist</b></div>
+      <div class="tab"><span>tab 3</span><b>FTD report (daily)</b></div>
+      <div class="tab"><span>tab 4</span><b>one more idea…</b></div>
+    </div>
+    <div class="hero-in">
+      <div class="eyebrow">Marketing agency for products people trade, play and track</div>
+      <h1 style="margin-top:20px">We win <span class="word" id="word">attention</span> then turn it into action.</h1>
+      <p class="lead">ADHD is a marketing-only agency. We run affiliate partners, creators, creative production, email and SMS, and paid media for products that need first-time users to show up and deposit, subscribe or sign in.</p>
+      <div class="cta">
+        <a class="btn hot" href="#contact">Book a call</a>
+        <a class="btn ghost" href="#services" id="focusBtn">Hover to focus ↴</a>
+      </div>
+      <div class="focus-note" id="fnote">chaos mode · the dots go where your cursor goes</div>
+    </div>
+  </header>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="track"></div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="eyebrow rv">What we are</div>
+    <h2 class="rv">Fast brains. Disciplined numbers.</h2>
+    <p class="sub rv">We move quickly on ideas and slowly on budgets. Every channel is judged on first-time conversions and margin, reported daily in USD, and cut when it stops paying.</p>
+    <div class="stats">
+      <div class="stat rv"><b data-n="8">0</b><span>channels under one roof</span></div>
+      <div class="stat rv" style="--d:.08s"><b data-n="2">0</b><span>phases: partners first, paid media second</span></div>
+      <div class="stat rv" style="--d:.16s"><b data-n="90">0</b><span>days to the first scale-or-cut decision</span></div>
+      <div class="stat rv" style="--d:.24s"><b data-n="1">0</b><span>daily report across every source</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="eyebrow rv">Services</div>
+    <h2 class="rv">One agency for the whole funnel</h2>
+    <div class="svc" id="svc"></div>
+  </section>
+
+  <section id="process">
+    <div class="eyebrow rv">How we work</div>
+    <h2 class="rv">Five moves from brief to scale</h2>
+    <div class="steps" id="steps">
+      <div class="step"><h3>Brief and market gate</h3><p>Goals, target markets and local advertising rules cleared before any spend.</p></div>
+      <div class="step"><h3>Offer and assets</h3><p>Payout table, tracking, brand kit, landers and creatives in one pack.</p></div>
+      <div class="step"><h3>Launch partners</h3><p>Affiliates, creators and communities onboarded in waves.</p></div>
+      <div class="step"><h3>Measure daily</h3><p>First-time conversions, cost and margin per source, in USD.</p></div>
+      <div class="step"><h3>Scale or cut</h3><p>Double down on winners, drop the rest, open paid media when the numbers allow.</p></div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="eyebrow rv">What we market</div>
+    <h2 class="rv">Products where the first action matters</h2>
+    <p class="sub rv">We work best with products that have a clear conversion event and an audience that already talks about the topic.</p>
+    <div class="grid" id="grid"></div>
+    <p class="fine rv">We promote to opted-in audiences, follow the advertising and consent rules of each market, and open a market only after local requirements are cleared with the client's counsel.</p>
+  </section>
+
+  <section id="signal">
+    <div class="eyebrow rv">Reporting</div>
+    <h2 class="rv">One board. Every source. Updated daily.</h2>
+    <p class="sub rv">Clients see which partner, creator or campaign produced each first-time conversion, what it cost and what margin it left.</p>
+    <div class="board rv">
+      <div>
+        <h3>FIRST-TIME CONVERSIONS BY SOURCE · LAST 14 DAYS</h3>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div>
+        <h3>LIVE FEED</h3>
+        <ul class="feed" id="feed"></ul>
+      </div>
+    </div>
+    <div class="badge">Sample data for illustration. Real reports use the client's tracking.</div>
+  </section>
+
+  <section id="contact">
+    <div class="cta-band rv">
+      <h2>Ready to hold their attention?</h2>
+      <p>Tell us the product, the market and the conversion that counts. We reply with a channel plan and a 90-day calendar.</p>
+      <div class="copy">
+        <code id="mail">hello@your-domain.com</code>
+        <button class="btn hot" id="copyBtn" type="button">Copy email</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© ADHD. Marketing agency.</span>
+    <span>Reporting in USD · Partner-first · Opted-in audiences only</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* marquee */
+  var words = ['Affiliates', 'Creators', 'Creative', 'Email', 'SMS', 'AI', 'Native ads', 'Media buying'];
+  var html = '';
+  for (var k = 0; k < 2; k++) words.forEach(function (w) { html += '<span>' + w + '</span><em>✦</em>'; });
+  $('#track').innerHTML = html;
+
+  /* services */
+  var svc = [
+    ['Affiliate management', 'Phase 1', 'We recruit, onboard and pay partners across networks, communities and forums, and keep the offer, terms and top-partner relationships in our hands.', ['Network listings', 'Tipster channels', 'Payout tiers', 'Sub-affiliate program', 'Launch bounty']],
+    ['Creators and influencers', 'Phase 1', 'Shortlist, brief and review creators who already own the audience. Each gets a promo code, a landing page and an event angle that fits their feed.', ['Shortlisting', 'Briefs', 'Promo codes', 'Content review', 'CPA or flat fee']],
+    ['Creative and brand', 'Phase 1', 'The full asset kit: identity, creatives, landers and market-of-the-day cards, produced fast so every partner promotes the same offer.', ['Brand kit', 'Banners', 'Landers', 'Short video', 'Localization']],
+    ['Email and SMS', 'Phase 1', 'Opted-in lifecycle messaging for welcome, first-action nudges and event-day reminders, with one suppression list across both.', ['Welcome series', 'Reminders', 'Reactivation', 'A/B tests']],
+    ['AI production', 'Phase 1', 'AI drafts the variants, outreach and daily digests. People approve every batch and own every relationship.', ['Creative variants', 'Outreach drafts', 'Partner scoring', 'Daily reports']],
+    ['Media buying and native', 'Phase 2', 'Paid channels switch on after partners prove the economics. Small tests first, then scale the winners under daily spend caps.', ['Paid social', 'Native ads', 'In-house buying', 'Spend caps']]
+  ];
+  var s = '';
+  svc.forEach(function (x, i) {
+    s += '<div class="row rv' + (i === 0 ? ' open' : '') + '" style="--d:' + (i * 0.05) + 's"><button type="button" aria-expanded="' + (i === 0) + '"><span class="n">0' + (i + 1) + '</span><span class="t">' + x[0] + '</span><span class="tag' + (x[1] === 'Phase 2' ? ' p2' : '') + '">' + x[1] + '</span></button><div class="body"><div><div class="in"><span></span><p>' + x[2] + '</p><div class="chips">' + x[3].map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</div></div></div></div></div>';
+  });
+  $('#svc').innerHTML = s;
+  $$('#svc .row > button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var row = b.parentNode, was = row.classList.contains('open');
+      $$('#svc .row').forEach(function (r) { r.classList.remove('open'); $('button', r).setAttribute('aria-expanded', 'false'); });
+      if (!was) { row.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  /* products */
+  var P = [
+    ['Prediction markets', 'Event-based trading where the first funded position is the goal.', '<path d="M4 36l10-12 8 6 12-18 6 8"/><circle cx="40" cy="10" r="3"/>'],
+    ['Trading and fintech apps', 'Brokerage, wallets and money tools that need verified, funded users.', '<rect x="6" y="10" width="32" height="24" rx="4"/><path d="M6 18h32M14 28h8"/>'],
+    ['Crypto platforms', 'Exchanges and on-chain products with communities that live on Telegram.', '<circle cx="22" cy="22" r="16"/><path d="M16 26l6-10 6 10-6 4z"/>'],
+    ['Fantasy and sports', 'Season-long and match-day products with obvious event hooks.', '<circle cx="22" cy="22" r="16"/><path d="M6 22h32M22 6c8 8 8 24 0 32M22 6c-8 8-8 24 0 32"/>'],
+    ['AI apps and tools', 'Subscriptions where the trial start is the number that counts.', '<rect x="10" y="10" width="24" height="24" rx="5"/><path d="M16 4v6M28 4v6M16 34v6M28 34v6M4 16h6M4 28h6M34 16h6M34 28h6"/>'],
+    ['Consumer apps', 'Installs that turn into active users, tracked from first tap.', '<rect x="12" y="4" width="20" height="36" rx="5"/><path d="M19 34h6"/>']
+  ];
+  $('#grid').innerHTML = P.map(function (p, i) {
+    return '<div class="card rv" style="--d:' + (i * 0.06) + 's"><svg viewBox="0 0 44 44" aria-hidden="true">' + p[2] + '</svg><h3>' + p[0] + '</h3><p>' + p[1] + '</p></div>';
+  }).join('');
+  $$('.card').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%');
+      if (!reduce) c.style.transform = 'rotateY(' + ((x - 0.5) * 8) + 'deg) rotateX(' + ((0.5 - y) * 8) + 'deg) translateY(-4px)';
+    });
+    c.addEventListener('pointerleave', function () { c.style.transform = ''; });
+  });
+
+  /* scroll reveal */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  $$('.rv').forEach(function (el) { io.observe(el); });
+
+  /* counters */
+  var co = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, n = +el.dataset.n, t0 = null;
+      co.unobserve(el);
+      if (reduce) { el.textContent = n; return; }
+      function f(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }
+      requestAnimationFrame(f);
+    });
+  }, { threshold: 0.5 });
+  $$('[data-n]').forEach(function (el) { el.textContent = el.dataset.n; co.observe(el); });
+
+  /* scrolling progress */
+  var bar = $('#bar'), steps = $('#steps'), stepEls = $$('.step');
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    var r = steps.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * 0.7 - r.top) / (r.height + innerHeight * 0.1)));
+    steps.style.setProperty('--p', (p * 100) + '%');
+    stepEls.forEach(function (st, i) { st.classList.toggle('hit', p > i / stepEls.length + 0.02); });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* scrambling word */
+  var list = ['attention', 'deposits', 'signups', 'installs', 'trials'];
+  var wEl = $('#word'), wi = 0, glyphs = 'abcdefghijklmnopqrstuvwxyz#%&*';
+  function scramble(to) {
+    if (reduce) { wEl.textContent = to; return; }
+    var f = 0, total = 22;
+    var id = setInterval(function () {
+      f++;
+      var out = '';
+      for (var i = 0; i < to.length; i++) out += (i < (f / total) * to.length) ? to[i] : glyphs[Math.floor(Math.random() * glyphs.length)];
+      wEl.textContent = out;
+      if (f >= total) { clearInterval(id); wEl.textContent = to; }
+    }, 36);
+  }
+  setInterval(function () { wi = (wi + 1) % list.length; scramble(list[wi]); }, 2800);
+
+  /* particle field */
+  var cv = $('#field'), cx = cv.getContext('2d'), W = 0, H = 0, dots = [], mx = -999, my = -999, focus = false, dpr = Math.min(devicePixelRatio || 1, 2);
+  function size() {
+    var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cols = Math.max(14, Math.floor(W / 56)), rows = Math.max(6, Math.floor(H / 56));
+    dots = [];
+    for (var i = 0; i < cols * rows; i++) {
+      var gx = (i % cols + 0.5) * (W / cols), gy = (Math.floor(i / cols) + 0.5) * (H / rows);
+      dots.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, gx: gx, gy: gy, h: Math.random() < 0.12 });
+    }
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i], ax = 0, ay = 0;
+      if (focus) { ax = (d.gx - d.x) * 0.05; ay = (d.gy - d.y) * 0.05; d.vx *= 0.82; d.vy *= 0.82; }
+      else {
+        ax = (Math.random() - 0.5) * 0.5; ay = (Math.random() - 0.5) * 0.5;
+        var dx = mx - d.x, dy = my - d.y, dist = Math.sqrt(dx * dx + dy * dy) + 1;
+        if (dist < 260) { ax += dx / dist * 0.35; ay += dy / dist * 0.35; }
+        d.vx *= 0.94; d.vy *= 0.94;
+      }
+      d.vx += ax; d.vy += ay; d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1; if (d.y < 0 || d.y > H) d.vy *= -1;
+      cx.beginPath(); cx.arc(d.x, d.y, focus ? 2 : (d.h ? 3 : 1.8), 0, 6.283);
+      cx.fillStyle = d.h ? '#ff5b3a' : (focus ? '#7df3dc' : 'rgba(166,159,203,.55)'); cx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize', size);
+  if (reduce) { focus = true; dots.forEach(function (d) { d.x = d.gx; d.y = d.gy; }); }
+  document.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  var fb = $('#focusBtn'), fn = $('#fnote');
+  function setFocus(v) { focus = v; fn.textContent = v ? 'focus mode · same dots, one clear direction' : 'chaos mode · the dots go where your cursor goes'; }
+  fb.addEventListener('pointerenter', function () { setFocus(true); }); fb.addEventListener('pointerleave', function () { setFocus(false); });
+  fb.addEventListener('focus', function () { setFocus(true); }); fb.addEventListener('blur', function () { setFocus(false); });
+  fb.addEventListener('click', function (e) { e.preventDefault(); setFocus(!focus); });
+  if (!reduce) requestAnimationFrame(draw); else draw();
+
+  /* signal board (sample data) */
+  var ch = $('#chart'), bars = [];
+  for (var b = 0; b < 14; b++) { var i2 = document.createElement('i'); if (b === 13) i2.className = 'hot'; ch.appendChild(i2); bars.push(i2); }
+  var base = [34, 41, 38, 52, 47, 60, 58, 66, 61, 74, 70, 82, 79, 90];
+  function paint() { bars.forEach(function (el, j) { el.style.height = Math.max(6, base[j] + (reduce ? 0 : (Math.random() - 0.5) * 12)) + '%'; }); }
+  paint(); if (!reduce) setInterval(paint, 2600);
+  var feedEl = $('#feed'), src = ['Creator promo code', 'Affiliate network', 'Telegram channel', 'Email series', 'Native test', 'Sub-affiliate'];
+  function addFeed() {
+    var li = document.createElement('li');
+    li.innerHTML = '<span>' + src[Math.floor(Math.random() * src.length)] + '</span><span>+1 first conversion</span>';
+    feedEl.insertBefore(li, feedEl.firstChild);
+    while (feedEl.children.length > 5) feedEl.removeChild(feedEl.lastChild);
+  }
+  for (var q = 0; q < 5; q++) addFeed();
+  if (!reduce) setInterval(addFeed, 2200);
+
+  /* copy */
+  $('#copyBtn').addEventListener('click', function () {
+    var t = $('#mail').textContent, btn = this;
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email'; }, 1600); }
+    function fallback() { var r = document.createRange(); r.selectNode($('#mail')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    try { navigator.clipboard.writeText(t).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
